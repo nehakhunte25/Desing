@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect Pro | Design Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #00f2fe;
+            --accent-hover: #4facfe;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --danger: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #f8fafc;
+            overflow: hidden;
+            /* background-image: url("https://img.freepik.com/free-photo/blue-smoky-art-abstract-background_53876-110800.jpg"); */
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            padding: 40px;
+            border-radius: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            width: 500px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        /* --- H1 Corrected Section --- */
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent; /* Fix for Gradient Text */
+            color: transparent; 
+            letter-spacing: -1px;
+        }
+
+        .search-wrapper { margin: 25px 0 10px 0; }
+
+        input {
+            width: 85%;
+            padding: 16px 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.2);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .quick-tags {
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tag {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: #0f172a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-main {
+            padding: 16px;
+            background: #ffffff;
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background: var(--accent);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Result Section */
+        .result-card {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideIn 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .icon-large {
+            font-size: 55px;
+            display: block;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px var(--accent));
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-open {
+            flex: 2;
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-open:hover { background: white; transform: translateY(-2px); }
+
+        .btn-remove {
+            flex: 1;
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-remove:hover { background: var(--danger); color: white; }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>DESIGN STUDIO</h1>
+        <p style="color:#94a3b8; margin-top:-5px; letter-spacing: 1px;">PREMIUM INTERIOR & ARCHITECTURE</p>
+
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="What are you looking for?">
+        </div>
+
+        <div class="quick-tags">
+            <span class="tag" onclick="quickSearch('Dress')">👗 Boutique</span>
+            <span class="tag" onclick="quickSearch('House')">🏡 Villa</span>
+            <span class="tag" onclick="quickSearch('Restaurant')">🍽️ Dining</span>
+            <span class="tag" onclick="quickSearch('Hospital')">🏥 Medical</span>
+            <span class="tag" onclick="quickSearch('Kitchen')">🍳 Kitchen</span>
+            <span class="tag" onclick="quickSearch('Living')">🛋️ Living Room</span>
+            <span class="tag" onclick="quickSearch('Car')">🏎️ Cars</span>
+        </div>
+
+        <button class="btn-main" onclick="searchDesign()">Analyze Catalog</button>
+
+        <div class="result-card" id="resultBox">
+            <span id="resIcon" class="icon-large"></span>
+            <h3 id="resTitle" style="margin:0; font-size: 24px;"></h3>
+            <p id="resDesc" style="font-size:14px; color:#94a3b8; margin-top:10px; line-height: 1.5;"></p>
+
+            <div class="btn-group">
+                <button id="openBtn" class="btn-open">Launch Portfolio</button>
+                <button class="btn-remove" onclick="removeResult()">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const designs = {
+            "dress": {
+                title: "Dress Shop Interior",
+                icon: "👗",
+                desc: "High-end boutique layouts and small clothing shop concepts.",
+                link: "https://www.orientbell.com/blog/small-cloth-shop-interior-design-ideas/"
+            },
+            "house": {
+                title: "Modern House Design",
+                icon: "🏡",
+                desc: "Contemporary residential plans and exterior luxury concepts.",
+                link: "https://in.pinterest.com/rahulpalvi/house-design/"
+            },
+            "restaurant": {
+                title: "Luxury Dining Space",
+                icon: "🍽️",
+                desc: "Themed restaurant interiors and premium seating arrangements.",
+                link: "https://www.houzz.in/photos/dining-room-design-ideas-phbr0-bp~t_26357?pg=3"
+            },
+            "hospital": {
+                title: "Medical Facility Design",
+                icon: "🏥",
+                desc: "Efficient healthcare architecture and spatial planning.",
+                link: "https://www.kaarwan.com/blog/architecture/how-to-design-hospitals-everything-you-need-to-know?id=121"
+            },
+            "kitchen": {
+                title: "Modern Kitchen Design",
+                icon: "🍳",
+                desc: "Explore premium modular kitchen and dining interior ideas.",
+                link: "https://www.livspace.com/in/design-ideas/kitchen-designs"
+            },
+            "living": {
+                title: "Living Room Design",
+                icon: "🛋️",
+                desc: "Explore cozy and aesthetic living room interior designs.",
+                link: "https://www.rakinteriors.com/gallery/image-gallery/living-room"
+            },
+            "car": {
+                title: "Automobile Catalog",
+                icon: "🏎️",
+                desc: "Premium car reviews and new automobile showroom concepts.",
+                link: "https://in.pinterest.com/murtazahassan76/car-parking-shades/"
+            }
+        };
+
+        function searchDesign() {
+            const input = document.getElementById("searchInput");
+            const val = input.value.toLowerCase().trim();
+            const box = document.getElementById("resultBox");
+
+            let key = Object.keys(designs).find(k => val.includes(k));
+
+            if (key) {
+                document.getElementById("resTitle").innerText = designs[key].title;
+                document.getElementById("resIcon").innerText = designs[key].icon;
+                document.getElementById("resDesc").innerText = designs[key].desc;
+
+                box.style.display = "block";
+                document.getElementById("openBtn").onclick = () => window.open(designs[key].link, "_blank");
+            } else {
+                alert("Design not found. Try searching for Boutique, Villa, or Kitchen.");
+            }
+        }
+
+        function removeResult() {
+            const box = document.getElementById("resultBox");
+            const input = document.getElementById("searchInput");
+
+            box.style.opacity = "0";
+            box.style.transform = "scale(0.9) translateY(20px)";
+
+            setTimeout(() => {
+                box.style.display = "none";
+                box.style.opacity = "1";
+                box.style.transform = "scale(1)";
+                input.value = "";
+                input.focus();
+            }, 300);
+        }
+
+        function quickSearch(word) {
+            document.getElementById("searchInput").value = word;
+            searchDesign();
+        }
+
+        document.getElementById("searchInput").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") searchDesign();
+        });
+    </script>
+
+</body>
+</html>
